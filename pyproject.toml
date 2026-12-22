@@ -1,0 +1,34 @@
+[project]
+name = "naija-travel-agent"
+version = "0.2.0"
+description = "A CrewAI travel agent for Nigeria that browses the web through Playwright MCP"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[anthropic,google-genai]>=1.15.54,<2",
+    "mcp>=1.26,<2",
+    "ddgs>=9.16",
+    "httpx>=0.27",
+    "pydantic>=2.11",
+    "python-dotenv>=1.0",
+    "streamlit>=1.45",
+]
+
+[project.scripts]
+naija-travel = "naija_travel.cli:main"
+naija-travel-web = "naija_travel.web:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naija_travel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["browser: starts a real browser through Playwright MCP"]
