@@ -60,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if not args.debug:  # failures are reported once, at the end, in plain words
         logging.basicConfig(level=logging.CRITICAL)
+        for name in ("crewai.execution", "crewai.telemetry.tracing"):  # why a run was not traced
+            logging.getLogger(name).setLevel(logging.WARNING)
 
     # Imported after .env is loaded, because CrewAI reads the environment on import.
     from . import budget

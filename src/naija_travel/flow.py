@@ -208,7 +208,9 @@ def build_flow(
                 result.sights + result.events, result.plan, budget.pick_travel(result.travel, trip),
             )
 
-    flow = TripFlow(suppress_flow_events=True)
+    # A trace needs these events to show the steps and nest each crew under its own. They also
+    # make CrewAI print panels, so they stay off otherwise.
+    flow = TripFlow(suppress_flow_events=not settings.tracing)
     flow.__dict__["trip_result"] = result
     return flow
 

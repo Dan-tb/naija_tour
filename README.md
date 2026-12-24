@@ -46,6 +46,18 @@ trip at a time and saves to `trips/` too. Reloading the page is safe; stopping t
 Only this computer can open it. There is no login, so don't put it on the internet as it is: every trip spends
 your API credit, and everyone would see the same trip.
 
+### Tracing
+
+To see every step, prompt, model reply and tool call of a run, log in to CrewAI AMP once and turn tracing on:
+
+```bash
+uv run crewai login     # opens your browser
+```
+
+Then set `CREWAI_TRACING_ENABLED=true` in `.env`. A link to the trace is printed in the terminal when a run ends,
+also for runs started from the web page. Traces are uploaded to CrewAI and include your trip details and the page
+text the agents read. CrewAI also prints its own progress panels while tracing is on.
+
 ## How it works
 
 ```

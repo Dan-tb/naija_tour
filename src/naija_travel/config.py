@@ -20,6 +20,8 @@ class Settings:
     max_steps: int = field(default_factory=lambda: int(os.getenv("MAX_STEPS", "18")))
     # Chrome refuses its sandbox as root in most containers. Leave this off elsewhere.
     no_sandbox: bool = field(default_factory=lambda: _flag("BROWSER_NO_SANDBOX", False))
+    # CrewAI reads this variable itself. We only need to know whether to send it the flow's steps.
+    tracing: bool = field(default_factory=lambda: _flag("CREWAI_TRACING_ENABLED", False))
     # GIGM's date picker cannot be used until its cookie notice is accepted.
     accept_gigm_cookies: bool = field(default_factory=lambda: _flag("ACCEPT_GIGM_COOKIES", False))
     gigm_url: str = "https://gigm.com/check-route-prices"
